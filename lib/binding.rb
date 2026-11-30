@@ -55,7 +55,7 @@ module Bindings
 
       return nil if b.nil?
 
-      b.pack("U*").strip
+      b.pack("C*").force_encoding(Encoding::UTF_8).scrub.strip
     end
 
     # Returns the value of the PROVIDER key
