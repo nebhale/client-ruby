@@ -31,6 +31,24 @@ describe "get" do
 
     assert_equal "test-secret-value", b.get("test-secret-key")
   end
+
+  it "valid UTF-8" do
+    b = Bindings::HashBinding.new("test-name",
+                                  {
+                                    "test-secret-key" => "test-secret-välue\n".bytes
+                                  })
+
+    assert_equal "test-secret-välue", b.get("test-secret-key")
+  end
+
+  it "invalid UTF-8" do
+    b = Bindings::HashBinding.new("test-name",
+                                  {
+                                    "test-secret-key" => [0xff, *"test-secret-value\n".bytes]
+                                  })
+
+    assert_equal "\uFFFDtest-secret-value", b.get("test-secret-key")
+  end
 end
 
 describe "provider" do
