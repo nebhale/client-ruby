@@ -15,6 +15,7 @@
 # limitations under the License.
 
 require "binding"
+require "pathname"
 
 # A library to access Service Binding Specification for Kubernetes conformant Service Binding Workload Projections.
 #

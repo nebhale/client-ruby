@@ -17,6 +17,7 @@
 require "test_helper"
 require "binding"
 require "bindings"
+require "open3"
 
 describe "cached" do
   it "cached" do
@@ -40,6 +41,14 @@ describe "from" do
 
   it "valid" do
     assert_equal 3, Bindings.from_path("test/testdata").length
+  end
+
+  it "standalone" do
+    out, status = Open3.capture2e({ "RUBYOPT" => nil }, RbConfig.ruby, "--disable-gems", "-Ilib", "-e",
+                                  'require "bindings"; print Bindings.from_path("test/testdata").length')
+
+    assert_predicate status, :success?, out
+    assert_equal "3", out
   end
 end
 
